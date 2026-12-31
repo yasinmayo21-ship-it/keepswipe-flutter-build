@@ -10,13 +10,16 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
       - run: |
+      
           if [ -f keepswipe.zip ]; then unzip -o keepswipe.zip; cd keepswipe; fi
+      
           flutter create --platforms=android --org com.yasin --project-name keepswipe .
           rm -rf test
           M=android/app/src/main/AndroidManifest.xml
           P='<uses-permission android:name="android.permission.'
           sed -i "s|<application|${P}READ_MEDIA_IMAGES\"/>${P}READ_MEDIA_VIDEO\"/>${P}READ_MEDIA_VISUAL_USER_SELECTED\"/>${P}READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\"/>${P}WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\"/><application android:requestLegacyExternalStorage=\"true\"|" $M
           sed -i 's|android:label="keepswipe"|android:label="Keepswipe"|' $M
+          sed -i "s|import 'package:flutter/material.dart'[^;]*;|import 'package:flutter/material.dart' hide Thumb;|" lib/main.dart
           flutter pub get
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/Keepswipe.apk"
