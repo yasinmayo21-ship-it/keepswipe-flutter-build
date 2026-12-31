@@ -1,0 +1,15 @@
+name: Rename zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git mv -f keepswipe-v2.zip keepswipe.zip
+          git commit -m "Rename zip to keepswipe.zip"
+          git push
